@@ -1,0 +1,39 @@
+import { dimension } from './shared';
+import type { AssessmentDefinition } from './types';
+
+export const MULTI_DIMENSIONAL_ASSESSMENT: AssessmentDefinition = {
+  slug: 'multi-dimensional-psychometric',
+  title: 'Multi-Dimensional Psychometric Test',
+  shortTitle: 'Multi-Dimensional',
+  summary:
+    'Combines an academic-interest profile with four MBTI-inspired preference dimensions to show how interests and working style fit together.',
+  category: 'Integrated Guidance',
+  gradeMin: 9,
+  gradeMax: 12,
+  durationSeconds: 40 * 60,
+  instructions:
+    'Answer 120 statements on a five-point scale. The personality section is MBTI-inspired and exploratory; it is not an official MBTI instrument and does not assign a type. Scores describe preferences, not abilities or diagnoses.',
+  dimensions: [
+    dimension({ key: 'scientific', label: 'Scientific Interest', description: 'Curiosity about natural systems, experiments, evidence and health.', count: 15, topics: ['scientific explanations', 'experiments', 'biology', 'chemistry', 'physics', 'health and medicine', 'space', 'ecology'], high: 'High scientific interest suggests that understanding natural systems is a strong source of motivation.', low: 'Low scientific interest suggests natural-science questions are not currently engaging.' }),
+    dimension({ key: 'commercial', label: 'Commercial Interest', description: 'Interest in business, markets, finance and enterprise.', count: 15, topics: ['business models', 'markets', 'money management', 'entrepreneurship', 'marketing', 'economics', 'management', 'trade'], high: 'High commercial interest suggests that business and economic questions hold attention.', low: 'Low commercial interest suggests business is not a current source of curiosity.' }),
+    dimension({ key: 'humanities', label: 'Humanities Interest', description: 'Interest in people, society, culture, law and public life.', count: 15, topics: ['psychology', 'history', 'politics', 'law', 'society', 'culture', 'language', 'public policy'], high: 'High humanities interest suggests that human and social questions are engaging.', low: 'Low humanities interest suggests social and cultural questions are not a preferred focus.' }),
+    dimension({ key: 'creative', label: 'Creative Interest', description: 'Interest in design, performance, storytelling and original expression.', count: 15, topics: ['visual design', 'writing', 'music', 'film', 'performance', 'creative projects', 'photography', 'storytelling'], high: 'High creative interest suggests that making original work is important to motivation.', low: 'Low creative interest suggests creative production is not a preferred way of working.' }),
+    dimension({ key: 'extraversion', label: 'Extraversion Preference', description: 'Preference for social stimulation, external activity and working with people. A low score suggests an introversion preference.', count: 15, topics: ['group conversations', 'meeting new people', 'team activities', 'speaking in class', 'social events', 'collaborative projects', 'networking', 'discussion'], high: 'A high score indicates an extraversion preference: energy from interaction and external activity.', low: 'A low score indicates an introversion preference: energy from quieter reflection and smaller groups. Neither is better.' }),
+    dimension({ key: 'sensing', label: 'Sensing Preference', description: 'Preference for concrete information, detail and practical experience. A low score suggests an intuition preference.', count: 15, topics: ['step-by-step instructions', 'concrete examples', 'practical details', 'proven methods', 'hands-on evidence', 'clear routines', 'observation', 'present facts'], high: 'A high score indicates a sensing preference: comfort with concrete detail and practical evidence.', low: 'A low score indicates an intuition preference: attraction to patterns, possibilities and the big picture.' }),
+    dimension({ key: 'thinking', label: 'Thinking Preference', description: 'Preference for logic and objective criteria in decisions. A low score suggests a feeling preference.', count: 15, topics: ['logical arguments', 'objective criteria', 'fair rules', 'technical analysis', 'debating ideas', 'cause and effect', 'consistent standards', 'critical feedback'], high: 'A high score indicates a thinking preference: deciding through analysis and consistent criteria.', low: 'A low score indicates a feeling preference: weighing values, impact on people and harmony.' }),
+    dimension({ key: 'judging', label: 'Judging Preference', description: 'Preference for structure, planning and closure. A low score suggests a perceiving preference.', count: 15, topics: ['clear plans', 'deadlines', 'organised schedules', 'finished decisions', 'checklists', 'structured projects', 'order', 'planning ahead'], high: 'A high score indicates a judging preference: comfort with plans, structure and timely closure.', low: 'A low score indicates a perceiving preference: comfort with flexibility, adaptation and keeping options open.' }),
+  ],
+  profiles: [
+    { key: 'multi:science', label: 'Science and Health Exploration', kind: 'stream', summary: 'A natural-science and health-oriented direction.', dimensionWeights: { scientific: 1, sensory: 0, sensing: 0.25, thinking: 0.2 }, subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics'], activities: ['Run a controlled experiment and write a short report.'], pathways: ['Science streams', 'Health and allied sciences', 'Engineering and research'] },
+    { key: 'multi:commerce', label: 'Commerce and Enterprise Exploration', kind: 'stream', summary: 'A business, finance and enterprise-oriented direction.', dimensionWeights: { commercial: 1, thinking: 0.2, judging: 0.2 }, subjects: ['Accountancy', 'Business Studies', 'Economics'], activities: ['Build and run a small budget or market test.'], pathways: ['Commerce', 'Management', 'Finance and entrepreneurship'] },
+    { key: 'multi:humanities', label: 'Humanities and Social Science Exploration', kind: 'stream', summary: 'A people, society and public-life direction.', dimensionWeights: { humanities: 1, creative: 0.3, extraversion: 0.15 }, subjects: ['History', 'Psychology', 'Political Science', 'Languages'], activities: ['Interview three people about a social issue and compare their views.'], pathways: ['Humanities', 'Law', 'Psychology and public policy'] },
+    { key: 'multi:creative', label: 'Creative and Design Exploration', kind: 'stream', summary: 'A design, media and expressive direction.', dimensionWeights: { creative: 1, sensing: 0.15, extraversion: 0.1 }, subjects: ['Art or Design', 'Literature', 'Media Studies'], activities: ['Create and share one finished piece of work.'], pathways: ['Design', 'Media', 'Creative arts'] },
+    { key: 'multi:interdisciplinary', label: 'Interdisciplinary Exploration', kind: 'stream', summary: 'A combined direction that links two or more interest areas.', dimensionWeights: { scientific: 0.5, commercial: 0.5, humanities: 0.5, creative: 0.5, thinking: 0.2 }, subjects: ['A quantitative subject', 'A humanities subject', 'A creative elective'], activities: ['Make a project that connects two subjects.'], pathways: ['Liberal arts', 'Design technology', 'Data and society'] },
+  ],
+  recommendationLabel: 'directions to explore',
+  reportSections: ['summary', 'scores', 'interest-profile', 'preference-profile', 'interpretations', 'action-plan'],
+  methodology:
+    'Each item is scored 1–5, reverse items are flipped, and every dimension is normalised to 0–100 against its own item pool. Interest and personality dimensions are reported separately and are never merged into a single type. No population norms are used.',
+  limitations:
+    'The personality section is MBTI-inspired but is not the official MBTI instrument. Preferences are context-dependent and should not be treated as fixed traits or clinical findings.',
+};
